@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Terrenos en Cayambe · Lucy Guamaní</title>
+  <title>Terrenos en Cayambe · Estefanía Pérez</title>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alguamani.github.io/mi-primer-proyecto/">
-  <meta property="og:title" content="Terrenos en Cayambe · Lucy Guamaní">
+  <meta property="og:title" content="Terrenos en Cayambe · Estefanía Pérez">
   <meta property="og:description" content="Dos alternativas: lotes de 400 m² en Alba Dorada y de 200 m² en la E35.">
   <meta property="og:image" content="https://alguamani.github.io/mi-primer-proyecto/img/vista-previa.jpg">
   <meta property="og:image:width" content="800">
@@ -41,7 +41,7 @@
 </head>
 <body>
   <section>
-    <div class="logo">ALGG</div>
+    <div class="logo">EP</div>
     <h1>Terrenos en Cayambe</h1>
     <p>Urbanización Alba Dorada: terrenos semiplanos de 400 m² a 3 minutos del Parque Yaznan.</p>
     <a class="boton" href="#visita">Agendar una visita</a>
@@ -94,18 +94,19 @@
   </section>
   <section id="inicio">
     <h2>Sobre mí</h2>
-    <p>Hola, soy Lucy Guamaní, de Quito, Ecuador. Me dedico a la venta de lotes de terreno.</p>
+    <p>Hola, soy Estefanía Pérez, de Quito, Ecuador. Me dedico a la venta de lotes de terreno.</p>
     <br>
-    <a class="boton whatsapp" href="https://wa.me/593999826238?text=Hola%20Lucy%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20lotes.">Escríbeme por WhatsApp</a>
+    <a class="boton whatsapp" href="https://wa.me/593998508917?text=Hola%20Estefan%C3%ADa%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20lotes.">Escríbeme por WhatsApp</a>
+    <p><strong>📲 099 850 8917</strong></p>
   </section>
-  <footer>Hecho con cariño · 2026</footer>
+  <footer>📲 099 850 8917<br>Hecho con cariño · 2026</footer>
   <script>
     document.getElementById("formulario").addEventListener("submit", function (e) {
       e.preventDefault();
       var d = new FormData(e.target);
-      var texto = "Hola Lucy, soy " + d.get("nombre").trim() + ". Busco un lote para " + d.get("uso") + ". Me interesa: " + d.get("proyecto") + ".";
+      var texto = "Hola Estefanía, soy " + d.get("nombre").trim() + ". Busco un lote para " + d.get("uso") + ". Me interesa: " + d.get("proyecto") + ".";
       if (d.get("dia")) texto += " Me gustaría visitarlo el " + d.get("dia").split("-").reverse().join("/") + ".";
-      window.location.href = "https://wa.me/593999826238?text=" + encodeURIComponent(texto);
+      window.location.href = "https://wa.me/593998508917?text=" + encodeURIComponent(texto);
     });
   </script>
 </body>

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lucy Guamaní</title>
+  <title>Lotes y terrenos · Lucy Guamaní</title>
   <style>
     :root {
       --principal: #2563eb;
@@ -16,34 +16,60 @@
     h1, h2 { color: var(--principal); }
     a.boton { background: var(--principal); color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; }
     a.whatsapp { background: #25d366; }
-    .logo { width: 90px; height: 90px; border-radius: 50%; background: var(--principal); color: #fff; font-size: 36px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .logo { width: 90px; height: 90px; border-radius: 50%; background: var(--principal); color: #fff; font-size: 26px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
     footer { padding: 20px; color: #777; }
     .tarjeta { background: #fff; border-top: 5px solid var(--principal); border-radius: 12px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12); padding: 32px 24px; max-width: 520px; }
     .tarjeta .icono { font-size: 40px; margin-bottom: 10px; }
     .tarjeta h2 { margin: 0 0 10px; }
+    .opciones { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; max-width: 960px; }
+    .opciones .tarjeta { flex: 1 1 230px; max-width: 280px; }
+    form { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 360px; text-align: left; }
+    input, select { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 12px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button.boton { border: 0; font-size: 16px; cursor: pointer; background: #25d366; color: #fff; padding: 14px; border-radius: 8px; }
   </style>
 </head>
 <body>
   <section>
     <div class="logo">ALGG</div>
-    <h1>¡Bienvenido a mi sitio!</h1>
-    <p>Gracias por visitarnos. Esta es mi primera página creada con ayuda de Claude.</p>
-    <a class="boton" href="#inicio">Empezar</a>
+    <h1>Lotes y terrenos en venta</h1>
+    <p>Te acompaño a encontrar el terreno para construir tu casa o hacer tu inversión.</p>
+    <a class="boton" href="#visita">Agendar una visita</a>
+  </section>
+  <section id="servicios">
+    <h2>¿Cómo te ayudo?</h2>
+    <div class="opciones">
+      <div class="tarjeta"><div class="icono">🏡</div><h2>Para vivir</h2><p>Busquemos un lote para la casa que quieres construir.</p></div>
+      <div class="tarjeta"><div class="icono">📈</div><h2>Para invertir</h2><p>Revisemos juntos qué terreno se ajusta a tu plan.</p></div>
+      <div class="tarjeta"><div class="icono">📍</div><h2>Visita el lote</h2><p>Coordinamos un día para que conozcas el terreno antes de decidir.</p></div>
+    </div>
+  </section>
+  <section id="visita">
+    <h2>Agenda tu visita</h2>
+    <p>Llena tus datos y envíame el mensaje por WhatsApp.</p>
+    <form id="formulario">
+      <label>Tu nombre<input name="nombre" required></label>
+      <label>¿Para qué buscas el lote?
+        <select name="uso"><option value="vivir">Para vivir</option><option value="invertir">Para invertir</option></select>
+      </label>
+      <label>¿Qué día te gustaría visitar?<input type="date" name="dia"></label>
+      <button class="boton" type="submit">Enviar por WhatsApp</button>
+    </form>
   </section>
   <section id="inicio">
     <h2>Sobre mí</h2>
-    <p>Hola, soy Lucy Guamaní. Soy de Quito, Ecuador y estoy aprendiendo a crear y hacer crecer negocios digitales.</p>
+    <p>Hola, soy Lucy Guamaní, de Quito, Ecuador. Me dedico a la venta de lotes de terreno.</p>
     <br>
-    <a class="boton whatsapp" href="https://wa.me/593999826238">Escríbeme por WhatsApp</a>
-  </section>
-  <section id="servicios">
-    <div class="tarjeta">
-      <div class="icono">⏳</div>
-      <h2>Próximamente</h2>
-      <p>Estoy preparando mis servicios con mucho cariño. ¡Muy pronto podrás conocerlos!</p>
-      <p>Mientras tanto, escríbeme por WhatsApp si tienes alguna pregunta.</p>
-    </div>
+    <a class="boton whatsapp" href="https://wa.me/593999826238?text=Hola%20Lucy%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20lotes.">Escríbeme por WhatsApp</a>
   </section>
   <footer>Hecho con cariño · 2026</footer>
+  <script>
+    document.getElementById("formulario").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var d = new FormData(e.target);
+      var texto = "Hola Lucy, soy " + d.get("nombre").trim() + ". Busco un lote para " + d.get("uso") + ".";
+      if (d.get("dia")) texto += " Me gustaría visitarlo el " + d.get("dia").split("-").reverse().join("/") + ".";
+      window.location.href = "https://wa.me/593999826238?text=" + encodeURIComponent(texto);
+    });
+  </script>
 </body>
 </html>
